@@ -1,0 +1,43 @@
+.container{
+    background-color: dimgray;
+    border: medium solid black;
+    width: 80%;
+    height: 80%;
+
+
+    display: grid; /*indica al contenedor que use grid*/
+
+   /*grid-template-rows: 33% 33% 34%; /* 3 filas de diferente tamaño */
+    /*grid-template-columns: 25% 25% 50%;
+
+    /*grid-template-rows: 25% 25% 25% 25%; /* 4 filas de igual tamaño */
+    /*grid-template-columns: 25% 25% 25% 25%; */
+
+    grid-template-rows: repeat(5, 1fr); /* 5 filas de igual tamaño */
+    grid-template-columns: repeat(5, 1fr); /* 4 columnas de igual tamaño */
+
+    /*grid-template-rows: repeat(6, auto); /* 6 filas de tamaño automático */
+    /*grid-template-columns: repeat(3, auto); /* 3 columnas de tamaño automático */
+}
+
+
+
+.item{
+
+padding: 5px;
+font-size: 14px;
+border-color: gray;
+border: medium solid whitesmoke;
+
+}
+
+body{
+    background-color: cadetblue;
+    font-family: sans-serif;
+}
+
+
+.container .item:nth-child(1){
+    color: white;
+    background-color: lightskyblue;
+}

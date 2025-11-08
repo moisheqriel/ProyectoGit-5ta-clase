@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Muebles</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar h1 {
+            text-align: center;
+            color: #4a4a4a;
+            font-size: 3.5rem;        
+            font-weight: 800;         
+            margin: 20px 0;           
+            letter-spacing: 2px;      
+            text-transform: uppercase;
+        }
+
+        .navbar h1 span {
+            color: #228af8;
+        }
+
+
+        /* Sección Productos */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 15px;
+            background-color: #228af8;
+            color: white;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .product-info p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .add-to-cart {
+            display: inline-block;
+            background-color: #ebab35;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ebab35;
+        }
+
+        /* Categorías */
+        .categories-section {
+            padding: 40px 20px;
+            background-color: #f0f0f0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background-color: #ebab35;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 150px;
+            background-color: #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                height: 200px;
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .product-info {
+                padding: 10px;
+            }
+
+            .price {
+                font-size: 1.2rem;
+            }
+
+            .category-image {
+                height: 120px;
+            }
+
+
+/* --- Estilos generales --- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #222;
+    }
+
+  
+    /* Opcional: puntos indicadores */
+    .indicators {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .indicators span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 5px;
+      background: #aaa;
+      border-radius: 50%;
+    }
+
+    .indicators span.active {
+      background: #fff;
+    }
+        }
+    </style>
+</head>
+<body>
+
+   
+    <nav class="navbar">
+        <h1> La Casa <span>Nostra</span></h1>
+    </nav>
+
+    <!-- Carrusell -->
+     <div class="slider-box">
+
+       <ul>
+            <il>
+                <img src="carrusel1.jpg" alt="Imagen 1" style="width: 100%; height: 400px; object-fit: cover;">
+            </il>
+
+            <il>
+                <img src="carrusel2.jpg" alt="Imagen 1" style="width: 100%; height: 400px; object-fit: cover;">
+            </il>
+
+            <il>
+                <img src="carrusel3.jpg" alt="Imagen 1" style="width: 100%; height: 400px; object-fit: cover;">
+            </il>
+       </ul>
+     
+
+            
+          
+            
+    </div>
+
+
+    
+
+    <!-- Nuestros Productos -->
+    <h2 class="section-title">Nuestros Productos</h2>
+    <div class="products-container">
+
+        <!-- Producto 1 -->
+        <div class="product-card">
+            <div class="product-image"><img src="producto1.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="product-info">
+                <h3>Recámara de estudiante completa</h3>
+                <p>Cuenta con cama individual, medio close superios, escritorio flotante...</p>
+                <div class="price">$27,000.00</div>
+                <a href="#" class="add-to-cart">Agregar al carrito</a>
+            </div>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="product-card">
+            <div class="product-image"><img src="producto2.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="product-info">
+                <h3>Taburete Gaia</h3>
+                <p>Cuenta con tres compartimientos, con cada puerta para cada uno...</p>
+                <div class="price">$5,800.00</div>
+                <a href="#" class="add-to-cart">Agregar al carrito</a>
+            </div>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="product-card">
+            <div class="product-image"><img src="producto3.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="product-info">
+                <h3>Cama matrimonial</h3>
+                <p>Colchón one side con box integrado + juego de cama de algodón de 500 hilos...</p>
+                <div class="price">$15,000.00</div>
+                <a href="#" class="add-to-cart">Agregar al carrito</a>
+            </div>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="product-card">
+            <div class="product-image"><img src="producto4.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="product-info">
+                <h3>Sofá de 3 plazas</h3>
+                <p>Capacidad 3 plazas con cojines incluidos, Frente 2.5 mts, Foondo .9 mts, Alto: .7 mts</p>
+                <div class="price">$14,000.00</div>
+                <a href="#" class="add-to-cart">Agregar al carrito</a>
+            </div>
+        </div>
+
+        <!-- Producto 5 -->
+        <div class="product-card">
+            <div class="product-image"><img src="producto5.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="product-info">
+                <h3>Juego de ofician</h3>
+                <p>Silla Tokio + mesa redonda baja + mesa banquillo, acabados en nogal...</p>
+                <div class="price">$9,700.00</div>
+                <a href="#" class="add-to-cart">Agregar al carrito</a>
+            </div>
+        </div>
+
+        <!-- Producto 6 -->
+        <div class="product-card">
+            <div class="product-image"><img src="producto6.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="product-info">
+                <h3>Sofá de dos plazas</h3>
+                <p>Capacidad 3 plazas con cojines incluidos, Frente 1.8 mts, Foondo .9 mts, Alto: 1.2 mts</p>
+                <div class="price">$11,300.00</div>
+                <a href="#" class="add-to-cart">Agregar al carrito</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Categorías de Productos -->
+    <h2 class="section-title">Categorías de Productos</h2>
+    <div class="categories-section">
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-image"><img src="categoria1.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <h3 class="category-title">Oficina</h3>
+            </div>
+            <div class="category-card">
+                <div class="category-image"><img src="categoria2.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <h3 class="category-title">Hogar</h3>
+            </div>
+            <div class="category-card">
+                <div class="category-image"><img src="categoria3.jpg" alt="Producto 2" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <h3 class="category-title">Cocina</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="#">Cocina</a></li>
+                    <li><a href="#">Oficina</a></li>
+                    <li><a href="#">Jardín</a></li>
+                    <li><a href="#">Cochera</a></li>
+                    <li><a href="#">Dormitorios</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Sobre Nosotros</h4>
+                <ul>
+                    <li><a href="#">Nuestra Historia</a></li>
+                    <li><a href="#">Misión, Visión, Valores</a></li>
+                    <li><a href="#">Carreras</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                    <li><a href="#">Términos del Servicio</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Ayuda en Línea</a></li>
+                    <li><a href="#">Confianza y Seguridad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            Todos los derechos reservados. TiendaMuebles
+        </div>
+    </footer>
+
+</body>
+</html>

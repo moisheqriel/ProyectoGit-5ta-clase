@@ -1,0 +1,75 @@
+.container {
+    background-color: white;
+    border: medium solid black;
+    width: 80%;
+    height: 80%;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.item {
+    padding: 5px;
+    font-size: 14px;
+    border: medium solid whitesmoke;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black; 
+    font-family: Helvetica, sans-serif;
+    font-size:30px
+}
+
+/* Ítem A (1): amarillo – ocupa toda la primera fila */
+.container .item:nth-child(1) {
+    background-color: yellow;
+    color: black; /* amarillo con texto negro para legibilidad */
+    grid-column: 1 / -1;
+}
+
+/* Ítem B (2): azul */
+.container .item:nth-child(2) {
+    background-color: cornflowerblue;
+    grid-column: 1 / 2;
+}
+
+/* Ítem C (3): naranja */
+.container .item:nth-child(3) {
+    background-color: hotpink;
+    grid-column: 2 / 3;
+}
+
+/* Ítem D (4): verde */
+.container .item:nth-child(4) {
+    background-color: darkorange;
+    grid-column: 3 / 4;
+}
+
+/* Ítem E (5): morado */
+.container .item:nth-child(5) {
+    background-color: crimson;
+    grid-column: 1 / 2;
+}
+
+/* Ítem F (6): azul oscuro */
+.container .item:nth-child(6) {
+    background-color: cyan;
+    grid-column: 2 / 3;
+}
+
+/* Ítem G (7): verde menta */
+.container .item:nth-child(7) {
+    background-color: mediumaquamarine; 
+    color: black; /* verde menta claro → texto oscuro */
+    grid-column: 3 / 4;
+}
+
+/* Ítem H (8): rosa */
+.container .item:nth-child(8) {
+    background-color: magenta; 
+    grid-column: 4 / 5;
+    grid-row: 2/4;
+}
